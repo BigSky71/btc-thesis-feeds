@@ -200,6 +200,22 @@
       "source": "Live realized price from support_floors.json (Bitview realized_price, same feed as the chart overlay).",
       "note_support": "Live realized price from the same Bitview / Check overlays as the chart: the average cost of every coin.",
       "note_overhead": "Live realized price from the same Bitview / Check overlays as the chart. Now overhead."
+    },
+    {
+      "id": "cointime",
+      "label": "Cointime Price (Bitview, daily)",
+      "support_label": "Cointime Price (Bitview, daily)",
+      "overhead_label": "Cointime Price, resistance to reclaim",
+      "testing_label": "Cointime Price (testing)",
+      "kind": "level",
+      "type": "level",
+      "live": "cointime",
+      "badge": "live",
+      "in_banner": false,
+      "in_daily": true,
+      "note_support": "Live Bitview Cointime Price, updated daily. Support while BTC is above it.",
+      "note_overhead": "Live Bitview Cointime Price, updated daily. Now overhead, resistance to reclaim.",
+      "note_testing": "Live Bitview Cointime Price, updated daily, being tested."
     }
   ]
 }

@@ -290,3 +290,7 @@ table.lows td:first-child { font-family: inherit; }
 .buy-range-overlay { position: absolute; left: 0; top: 0; right: 0; bottom: 0; pointer-events: none; z-index: 6; }
 .buy-range-band { position: absolute; top: 0; bottom: 0; background: rgba(106, 168, 255, 0.22); border-left: 1px solid rgba(180, 210, 255, 0.85); border-right: 1px solid rgba(180, 210, 255, 0.85); }
 .buy-range-label { position: absolute; top: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.01em; line-height: 1.2; color: rgba(255,255,255,0.96); background: rgba(10, 14, 22, 0.86); border: 1px solid rgba(180, 210, 255, 0.45); padding: 4px 8px; border-radius: 7px; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.35); }
+
+.macro-note { font-size: 11px; line-height: 1.45; color: var(--text2); margin: 6px 0 2px; max-width: 100%; overflow-wrap: anywhere; }
+.lrow-ref { cursor: default; opacity: 0.95; }
+.ldot-dash { background: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 10px) !important; border-radius: 1px; height: 3px; width: 14px; align-self: center; }

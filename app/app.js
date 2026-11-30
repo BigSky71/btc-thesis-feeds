@@ -5,7 +5,7 @@
 (function () {
 'use strict';
 
-const WEB_VERSION = 'web 1.6.10';
+const WEB_VERSION = 'web 1.6.12';
 const CHART_VERSION = 'chart v2.34';
 const FEED_BASE = '../';                         // same-origin GitHub Pages copy of btc-thesis-feeds
 const RAW_BASE = 'https://raw.githubusercontent.com/BigSky71/btc-thesis-feeds/main/';
@@ -31,6 +31,7 @@ const COL = {
   magnet: rgba(0.92, 0.28, 0.24, 0.95),         // clear red
   coinbase: rgba(0.70, 0.48, 0.98),             // violet
   coinbaseDown: rgba(0.48, 0.32, 0.78, 0.85),
+  cointime: '#FF6B4A',                    // coral, distinct from BTC orange and MRI blues
 };
 
 // ---------- series catalogue (OverlaySeriesID) ----------
@@ -46,6 +47,7 @@ const SERIES = [
   // Check MRI bands, cool (low Q) → warm (high Q), distinct from BTC orange.
   ['checkMriQ5',  'Check MRI Q5', 'MRI Q5',  rgba(0.10, 0.58, 0.64), 1.2, FLOOR_DASH],
   ['checkMriQ10', 'Check MRI Q10', 'MRI Q10', rgba(0.16, 0.50, 0.74), 1.2, FLOOR_DASH],
+  ['cointimePrice', 'Cointime Price (Bitview, daily)', 'Cointime', COL.cointime, 1.6, null],
   ['checkMriQ20', 'Check MRI Q20', 'MRI Q20', rgba(0.28, 0.42, 0.82), 1.2, FLOOR_DASH],
   ['checkMriQ25', 'Check MRI Q25', 'MRI Q25', rgba(0.42, 0.36, 0.82), 1.2, FLOOR_DASH],
   ['checkMriQ50', 'Check MRI Q50 (midpoint)', 'MRI Q50', rgba(0.62, 0.34, 0.74), 1.2, FLOOR_DASH],
@@ -142,11 +144,18 @@ function legendTitle(id) {
     return `Buyer cushion ${range}`;
   }
   if (id === 'liquidationMagnet') return magnetTitle();
+  if (id === 'cointimePrice') {
+    const v = cointimeLatestValue();
+    const rel = levelRelation(v, v, px);
+    if (rel === 'overhead') return 'Cointime Price, resistance to reclaim';
+    if (rel === 'testing') return 'Cointime Price (testing)';
+    return 'Cointime Price (Bitview, daily)';
+  }
   return datedLabels[id] || SID[id].title;
 }
 const isMarker = id => id === 'checkQ50' || id === 'checkQ75';
 const isPriceDerived = id => id === 'spot' || id === 'wma50' || id === 'wma200' || id === 'dma200';
-const isSupportFloor = id => ['realizedPrice', 'lthCostBasis'].includes(id);
+const isSupportFloor = id => ['realizedPrice', 'lthCostBasis', 'cointimePrice'].includes(id);
 const isZoneSeries = id => id === 'buyerCushion' || id === 'liquidationMagnet';
 const CUSHION_LO = 62300, CUSHION_HI = 64200;
 const MAGNET_LO = 59500, MAGNET_HI = 62200; // fallback if banner_levels.json is missing
@@ -176,6 +185,10 @@ const MACRO_SERIES = [
 ];
 const MACRO_SID = Object.fromEntries(MACRO_SERIES.map(s => [s.id, s]));
 const MACRO_DEFAULT_ON = new Set(['ust10y', 'ust2y', 'sofr', 'dxy']);
+const DXY_STRESS = 105;
+const DXY_STRESS_COLOR = '#E8A87C'; // sand, distinct from DXY #66B8F2 and 10-year gold
+const DXY_STRESS_LABEL = 'DXY 105, dollar stress line';
+const DXY_STRESS_NOTE = 'Above about 105 is dollar stress, where things start to break (Check / Brent Johnson\'s 85–105 band). A stall or reversal at or below 105 is what Check watches for a relief rally.';
 const isMacroYield = id => id === 'ust10y' || id === 'ust2y' || id === 'sofr';
 
 // ---------- ranges (ChartRange) ----------
@@ -485,6 +498,19 @@ function bullSnapshot(levels, watch) {
   const mri = liveValue(W.mri_q50);
   if (mri != null) overhead.push(row('mri_midpoint', 'Check MRI Q50 (midpoint)', mri, 'live', 'CheckOnChain Mean Reversion Index bands, Q50, daily' + (W.mri_q50.as_of ? ` (as of ${W.mri_q50.as_of})` : '') + '.', 'overhead'));
   // No static MRI fallback — if the live series is missing, omit the row rather than show a stale $90k.
+  const ct = cointimeLivePrint();
+  if (ct && isNum(ct.value)) {
+    const rel = levelRelation(ct.value, ct.value, chartSpot());
+    const title = rel === 'overhead' ? 'Cointime Price, resistance to reclaim' : (rel === 'testing' ? 'Cointime Price (testing)' : 'Cointime Price (Bitview, daily)');
+    const note = rel === 'overhead'
+      ? 'Live Bitview Cointime Price, updated daily. Now overhead, resistance to reclaim.'
+      : (rel === 'testing'
+        ? 'Live Bitview Cointime Price, updated daily, being tested.'
+        : 'Live Bitview Cointime Price, updated daily. Support while BTC is above it.');
+    const role = rel === 'support' ? 'support' : 'overhead';
+    const r = row('cointime', title, ct.value, 'live', note, role);
+    if (role === 'support') supports.push(r); else overhead.push(r);
+  }
   placeThesis(thesisRow('recovery_gate', lvl(levels, 'recovery_excitement_gate'),
     { support: '$100k recovery gate', overhead: '$100k recovery gate, overhead', testing: '$100k recovery gate (testing)' },
     { support: 'Thesis line: recovery-to-excitement gate.', overhead: 'Thesis line: $100k recovery-to-excitement gate, now overhead.' }));
@@ -779,6 +805,13 @@ function buildBundle(range, displayBars) {
   if (!(series.checkMriQ50 && series.checkMriQ50.available) && bull.mriMidpoint) {
     curve('checkMriQ50', bull.mriHistory, bull.mriMidpoint);
   }
+  const cointime = cointimePoints();
+  put('cointimePrice', cointime.length ? clip(cointime) : []);
+  const ctMeta = state.feeds['cointime_price.json'];
+  if (series.cointimePrice && series.cointimePrice.available) {
+    notes.push(`Cointime Price (Bitview, daily)${ctMeta && ctMeta.as_of ? ` (as of ${ctMeta.as_of})` : ''}: a model-derived reference price from Bitview, updated every day. It is not a Check MRI quantile. Off until you turn it on in the legend.`);
+  }
+
   if (floors.hasFeed) notes.push(`Support floors${floors.asOfLabel ? ` (as of ${floors.asOfLabel})` : ''}: realized price and LTH cost basis (Bitview) and True Market Mean (CheckOnChain) are cost-based zones, updated daily. Check MRI Q bands are Mean Reversion Index bands (how stretched price is versus its history), distinct from those cost-basis lines. Off until you turn them on in the legend. Not sell triggers. TMM also lives on this chart as True Mean.`);
 
 
@@ -959,11 +992,41 @@ const DEFAULT_BANNER_LEVELS = [
   { id: 'wma50', label: '50-week average', support_label: '50-week average (live)', overhead_label: '50-week average (live), overhead', testing_label: '50-week average (live, testing)', kind: 'average', type: 'level', live: 'wma50', badge: 'live', in_banner: false, in_daily: true, note_support: 'Live 50-week average from ~350 daily closes.', note_overhead: 'Live 50-week average from ~350 daily closes. Now overhead.' },
   { id: 'june_30_low', label: 'June 30 low', support_label: 'June 30 low', overhead_label: 'June 30 low, resistance to reclaim', price: 58367, kind: 'level', type: 'level', date: '2026-06-30', badge: 'history', in_banner: true, in_daily: true, note_support: 'June 30, 2026 low at $58,367 (event series). price_history daily close that day was $58,558.86; that file has no lows.', note_overhead: 'The June 30, 2026 low at $58,367 is overhead. Resistance to reclaim.' },
   { id: 'realized', label: 'Realized price', support_label: 'Realized price', overhead_label: 'Realized price, overhead', testing_label: 'Realized price (testing)', kind: 'level', type: 'level', live: 'realized', badge: 'live', in_banner: true, in_daily: true, note_support: 'Live realized price from the same Bitview / Check overlays as the chart: the average cost of every coin.', note_overhead: 'Live realized price from the same Bitview / Check overlays as the chart. Now overhead.' },
+  { id: 'cointime', label: 'Cointime Price (Bitview, daily)', support_label: 'Cointime Price (Bitview, daily)', overhead_label: 'Cointime Price, resistance to reclaim', testing_label: 'Cointime Price (testing)', kind: 'level', type: 'level', live: 'cointime', badge: 'live', in_banner: false, in_daily: true, note_support: 'Live Bitview Cointime Price, updated daily. Support while BTC is above it.', note_overhead: 'Live Bitview Cointime Price, updated daily. Now overhead, resistance to reclaim.', note_testing: 'Live Bitview Cointime Price, updated daily, being tested.' },
 ];
 
 const MAGNET_NEAR_PCT = 0.15; // mention a cluster below spot when its top edge is within 15% of price
 
 const isMagnetLevel = L => L && (L.type === 'liquidation_cluster' || L.id === 'liquidation_cluster');
+
+function cointimePoints() {
+  const j = state.feeds['cointime_price.json'];
+  if (!j || !Array.isArray(j.t) || !Array.isArray(j.v)) return [];
+  const out = [];
+  for (let i = 0; i < j.t.length && i < j.v.length; i++) {
+    const t = j.t[i], v = j.v[i];
+    if (!(t > 0) || !(v > 0)) continue;
+    out.push({ t: t > 1e12 ? t / 1000 : t, v });
+  }
+  return out;
+}
+function cointimeLivePrint() {
+  const j = state.feeds['cointime_price.json'];
+  if (!j) return null;
+  const latest = j.latest;
+  if (latest && isNum(latest.value) && latest.value > 0) {
+    return { value: latest.value, asOf: latest.date || j.as_of || j.last || null, stale: false };
+  }
+  const pts = cointimePoints();
+  if (!pts.length) return null;
+  const last = pts[pts.length - 1];
+  const when = last.t ? new Date(last.t * 1000).toISOString().slice(0, 10) : (j.as_of || j.last || null);
+  return { value: last.v, asOf: when, stale: true };
+}
+function cointimeLatestValue() {
+  const p = cointimeLivePrint();
+  return p ? p.value : null;
+}
 
 function floorLivePrint(id) {
   const snap = floorsSnapshot(state.feeds['support_floors.json']);
@@ -986,6 +1049,11 @@ function resolveLevelPrice(item, snap) {
   }
   if (item.live === 'q15' || item.live === 'realized') {
     const p = floorLivePrint(item.live);
+    if (!p) return null;
+    return { value: p.value, source: p.stale ? 'latest' : 'live', stale: p.stale, asOf: p.asOf };
+  }
+  if (item.live === 'cointime') {
+    const p = cointimeLivePrint();
     if (!p) return null;
     return { value: p.value, source: p.stale ? 'latest' : 'live', stale: p.stale, asOf: p.asOf };
   }
@@ -1214,7 +1282,7 @@ function dailyLevels() {
       source = resolved.source === 'latest' ? 'live' : resolved.source;
       if (resolved.stale) {
         extraNote = `Latest available value${resolved.asOf ? ` (as of ${resolved.asOf})` : ''}; the live print was unavailable.`;
-      } else if (resolved.asOf && (item.live === 'q15' || item.live === 'realized')) {
+      } else if (resolved.asOf && (item.live === 'q15' || item.live === 'realized' || item.live === 'cointime')) {
         extraNote = null; // keep the catalog note; date is in the feed
       }
     } else if (item.kind === 'zone' && isNum(item.low) && isNum(item.high)) {
@@ -1278,6 +1346,7 @@ const chartCard = h(`<div class="card" id="chartCard">
   <div class="chart-head"><div><h2 style="font-size:20px">BTC Overlay Chart</h2><div class="caption2" id="chartSource"></div></div><div class="live-box" id="liveBox"><div class="live-px" id="livePx"></div><div class="live-slot"></div></div></div>
   <div class="pills" id="pills">${RANGES.map(r => `<button class="pill" data-range="${r}">${r}</button>`).join('')}</div>
   <div class="chart-wrap" id="chartWrap"><div class="chart-price" id="chartPrice"></div><div class="chart-vol" id="chartVol"></div><div class="chart-macro-head" id="chartMacroHead" hidden>Yields & dollar</div><div class="chart-macro" id="chartMacro" hidden></div><div class="chart-msg" id="chartMsg" hidden></div></div>
+  <div class="macro-note" id="chartMacroNote" hidden></div>
   <div class="legend" id="macroLegend" hidden></div>
   <div id="chartBanner"></div>
   <div class="legend" id="legend"></div>
@@ -1637,7 +1706,7 @@ function renderNotes() {
   const notes = (b ? b.notes : []).map(n => `<div>${esc(n)}</div>`);
   if (showMacroPanel()) {
     const j = state.feeds['macro_history.json'];
-    notes.push(`<div>Yields & dollar (daily): US 10-year from FRED DGS10${j && j.ust10y && j.ust10y.source && j.ust10y.source.includes('^TNX') ? ', latest session from Yahoo ^TNX until FRED publishes it' : ''}. US 2-year from FRED DGS2. SOFR from the NY Fed. Dollar index is DXY (Yahoo DX-Y.NYB).</div>`);
+    notes.push(`<div>Yields & dollar (daily): US 10-year from FRED DGS10${j && j.ust10y && j.ust10y.source && j.ust10y.source.includes('^TNX') ? ', latest session from Yahoo ^TNX until FRED publishes it' : ''}. US 2-year from FRED DGS2. SOFR from the NY Fed. Dollar index is DXY (Yahoo DX-Y.NYB). The dashed line is DXY 105, a dollar-stress reference (Check / Brent Johnson's 85–105 band).</div>`);
   }
   if (state.chartError && b) notes.push(`<div class="c-warn">${esc(state.chartError)}</div>`);
   chartCard.querySelector('#chartNotes').innerHTML = notes.join('');
@@ -1647,9 +1716,11 @@ function hideMacroPlot() {
   const head = chartCard.querySelector('#chartMacroHead');
   const el = chartCard.querySelector('#chartMacro');
   const legend = chartCard.querySelector('#macroLegend');
+  const note = chartCard.querySelector('#chartMacroNote');
   if (head) head.hidden = true;
   if (el) el.hidden = true;
   if (legend) legend.hidden = true;
+  if (note) note.hidden = true;
   if (uMacro) { uMacro.destroy(); uMacro = null; }
 }
 function buildMacroData(xd) {
@@ -1678,10 +1749,16 @@ function buildMacroData(xd) {
     series.push({ label: s.def.short, stroke: s.def.color, width: s.def.width, scale: s.scale, spanGaps: true, points: { show: false } });
     (byScale[s.scale] || (byScale[s.scale] = [])).push(...s.pts.map(p => p.v));
   }
+  const dxyOn = on.some(s => s.def.id === 'dxy');
+  if (dxyOn && xs.length) {
+    data.push(xs.map(() => DXY_STRESS));
+    series.push({ label: DXY_STRESS_LABEL, stroke: DXY_STRESS_COLOR, width: 1.3, dash: [7, 4], scale: 'yDxy', spanGaps: true, points: { show: false } });
+    (byScale.yDxy || (byScale.yDxy = [])).push(DXY_STRESS);
+  }
   for (const [scale, vals] of Object.entries(byScale)) {
     scales[scale] = { range: () => yPadRange(vals, scale === 'yUst' ? 0.2 : 0.8) };
   }
-  return { data, series, scales, on };
+  return { data, series, scales, on, dxyStress: dxyOn && xs.length > 0 };
 }
 function renderMacroPlot(common, leftAxis, leftG, rightG, width, xd) {
   const el = chartCard.querySelector('#chartMacro');
@@ -1713,14 +1790,33 @@ function renderMacroPlot(common, leftAxis, leftG, rightG, width, xd) {
     scales: { ...common.scales, ...md.scales },
     axes,
     series: md.series,
-    hooks: { setCursor: [u => onCursor(u, 'macro')] },
+    hooks: {
+      setCursor: [u => onCursor(u, 'macro')],
+      draw: md.dxyStress ? [u => {
+        const y = u.valToPos(DXY_STRESS, 'yDxy', true);
+        if (!isNum(y) || y < u.bbox.top || y > u.bbox.top + u.bbox.height) return;
+        const ctx = u.ctx;
+        ctx.save();
+        ctx.font = '10px -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif';
+        ctx.fillStyle = DXY_STRESS_COLOR;
+        ctx.textBaseline = 'bottom';
+        ctx.textAlign = 'left';
+        ctx.fillText('DXY 105', u.bbox.left + 4, y - 2);
+        ctx.restore();
+      }] : [],
+    },
   }, md.data, el);
   attachTouch(uMacro);
 }
 function renderMacroLegend() {
   const el = chartCard.querySelector('#macroLegend');
   if (!el) return;
-  if (!showMacroPanel()) { el.hidden = true; return; }
+  if (!showMacroPanel()) {
+    el.hidden = true;
+    const noteEl = chartCard.querySelector('#chartMacroNote');
+    if (noteEl) noteEl.hidden = true;
+    return;
+  }
   el.hidden = false;
   const j = state.feeds['macro_history.json'];
   let cap;
@@ -1744,7 +1840,18 @@ function renderMacroLegend() {
       <span class="ldot" style="background:${dot};opacity:${on ? 1 : 0.35}"></span>
       <span class="ltitle" style="color:${available ? T.text : T.text2}">${esc(def.title)}</span>${val}${on ? ICON.check(def.color) : ICON.circle(T.text2)}</button>`;
   }).join('');
-  el.innerHTML = `<div class="legend-cap">${esc(cap)}</div>${rows}`;
+  const dxyOn = state.macroEnabled.has('dxy') && macroPoints('dxy').length > 0;
+  const stress = dxyOn ? `<div class="lrow lrow-ref" aria-hidden="true">
+      <span class="ldot ldot-dash" style="background:${DXY_STRESS_COLOR}"></span>
+      <span class="ltitle">${esc(DXY_STRESS_LABEL)}</span>
+      <span class="lval" style="color:${DXY_STRESS_COLOR}">${fmtDxy(DXY_STRESS)}</span>
+    </div>` : '';
+  el.innerHTML = `<div class="legend-cap">${esc(cap)}</div>${rows}${stress}`;
+  const noteEl = chartCard.querySelector('#chartMacroNote');
+  if (noteEl) {
+    noteEl.hidden = false;
+    noteEl.textContent = DXY_STRESS_NOTE;
+  }
 }
 function renderMacroCard() {
   const root = $('#macroCard');
@@ -1767,6 +1874,7 @@ function renderMacroCard() {
   root.innerHTML = card(`<h2>Yields & dollar</h2>
     <div class="macro-tile">${cell('ust10y', 'US 10-year yield', j.ust10y)}${cell('dxy', 'Dollar index (DXY)', j.dxy)}</div>
     <div class="caption2">${esc(src)}</div>
+    <div class="macro-note">${esc(DXY_STRESS_NOTE)}</div>
     ${howellSignalHTML()}`);
 }
 
@@ -4611,7 +4719,7 @@ function setTab(tab) {
 }
 $('#tabbar').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) setTab(b.dataset.tab); });
 
-const FEEDS = ['price_history.json', 'checkonchain_overlays.json', 'bull_levels.json', 'bull_watch.json', 'support_floors.json', 'btd_watch.json', 'etf_watch.json', 'funding_watch.json', 'sth_exhaustion.json', 'macro_history.json', 'liquidity_history.json', 'buyer_exhaustion.json', 'banner_levels.json', 'buyer_cushion.json'];
+const FEEDS = ['price_history.json', 'checkonchain_overlays.json', 'bull_levels.json', 'bull_watch.json', 'support_floors.json', 'btd_watch.json', 'etf_watch.json', 'funding_watch.json', 'sth_exhaustion.json', 'macro_history.json', 'liquidity_history.json', 'buyer_exhaustion.json', 'banner_levels.json', 'buyer_cushion.json', 'cointime_price.json'];
 async function refreshAll() {
   if (state.feedsLoading) return;
   state.feedsLoading = true; setSpinner();
