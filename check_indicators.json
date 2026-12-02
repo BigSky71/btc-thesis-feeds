@@ -1,44 +1,44 @@
 {
-  "generated_at": "2026-12-01T12:53:03+00:00",
+  "generated_at": "2026-12-02T12:54:42+00:00",
   "source": "Check Oct-2026 Premium Q&A checklist; Bitview REST + CheckOnChain CDN",
   "capital_multiplier": {
-    "as_of": "2026-11-30",
-    "market_cap": 1196134004735.49,
-    "realized_cap": 1064228935116.54,
+    "as_of": "2026-12-01",
+    "market_cap": 1200884133957.44,
+    "realized_cap": 1063385083559.52,
     "windows": {
       "30d": {
-        "from": "2026-10-31",
-        "d_market_cap": -363523259369,
-        "d_realized_cap": -22012705694,
+        "from": "2026-11-01",
+        "d_market_cap": -360713949006,
+        "d_realized_cap": -22484943310,
         "value": null,
         "reason": "realized cap fell over window (multiplier undefined)"
       },
       "90d": {
-        "from": "2026-09-01",
-        "d_market_cap": -354405962040,
-        "d_realized_cap": -1067030158,
+        "from": "2026-09-02",
+        "d_market_cap": -342819190416,
+        "d_realized_cap": -2022003457,
         "value": null,
         "reason": "realized cap fell over window (multiplier undefined)"
       },
       "180d": {
-        "from": "2026-06-03",
-        "d_market_cap": -101370317693,
-        "d_realized_cap": -13164434465,
+        "from": "2026-06-04",
+        "d_market_cap": -66699308214,
+        "d_realized_cap": -12549860401,
         "value": null,
         "reason": "realized cap fell over window (multiplier undefined)"
       },
       "365d": {
-        "from": "2025-11-30",
-        "d_market_cap": -618700082544,
-        "d_realized_cap": -61024120147,
+        "from": "2025-12-01",
+        "d_market_cap": -522449040259,
+        "d_realized_cap": -61149793310,
         "value": null,
         "reason": "realized cap fell over window (multiplier undefined)"
       },
       "since_2023_01_01": {
         "from": "2023-01-01",
-        "d_market_cap": 876686564166,
-        "d_realized_cap": 683905655602,
-        "value": 1.28
+        "d_market_cap": 881436693388,
+        "d_realized_cap": 683061804045,
+        "value": 1.29
       }
     },
     "series_ids": [
@@ -48,11 +48,11 @@
     "check_ref": "Check: since Jan-2023 rcap +$720B vs mcap +$2T; currently 1.4-3; <1 bear/oversupply; ~5 at seller-exhaustion peak."
   },
   "aviv": {
-    "as_of": "2026-11-30",
-    "aviv_ratio": 0.7843,
-    "true_market_mean": 75804.0,
-    "z_full_history": -0.88,
-    "z_trailing_4y": -1.36,
+    "as_of": "2026-12-01",
+    "aviv_ratio": 0.7882,
+    "true_market_mean": 75721.0,
+    "z_full_history": -0.87,
+    "z_trailing_4y": -1.35,
     "series_ids": [
       "aviv",
       "true_market_mean"
@@ -68,80 +68,80 @@
       "sth_realized_profit_sum_1m"
     ],
     "realized_profit_sum_1w": {
-      "as_of": "2026-11-30",
-      "usd": 1821933442.0,
-      "pctile_365d": 27.9,
-      "median_365d": 2415214541.0
+      "as_of": "2026-12-01",
+      "usd": 2073780368.0,
+      "pctile_365d": 39.7,
+      "median_365d": 2407217460.0
     },
     "realized_profit_sum_1m": {
-      "as_of": "2026-11-30",
-      "usd": 8108240157.0,
-      "pctile_365d": 15.9,
-      "median_365d": 12170013487.0
+      "as_of": "2026-12-01",
+      "usd": 8316777955.0,
+      "pctile_365d": 17.0,
+      "median_365d": 12167375820.0
     },
     "lth_realized_profit_sum_1w": {
-      "as_of": "2026-11-30",
-      "usd": 1000938484.0,
-      "pctile_365d": 45.5,
-      "median_365d": 1097274966.0
+      "as_of": "2026-12-01",
+      "usd": 1097251257.0,
+      "pctile_365d": 50.1,
+      "median_365d": 1097251257.0
     },
     "lth_realized_profit_sum_1m": {
-      "as_of": "2026-11-30",
-      "usd": 4027265467.0,
-      "pctile_365d": 32.6,
-      "median_365d": 4996385690.0
+      "as_of": "2026-12-01",
+      "usd": 4152903658.0,
+      "pctile_365d": 34.0,
+      "median_365d": 4994359767.0
     },
     "sth_realized_profit_sum_1m": {
-      "as_of": "2026-11-30",
-      "usd": 4080974690.0,
-      "pctile_365d": 17.5,
+      "as_of": "2026-12-01",
+      "usd": 4163874298.0,
+      "pctile_365d": 19.7,
       "median_365d": 6054199105.0
     },
     "flag": "quiet (no one taking profit)",
     "by_age_1m": {
       "under_1h": {
         "series_id": "age_under_1h_realized_profit_sum_1m",
-        "usd_1m": 487371075.0
+        "usd_1m": 497956961.0
       },
       "1h_to_1d": {
         "series_id": "age_1h_to_1d_realized_profit_sum_1m",
-        "usd_1m": 1712094737.0
+        "usd_1m": 1877827428.0
       },
       "1d_to_1w": {
         "series_id": "age_1d_to_1w_realized_profit_sum_1m",
-        "usd_1m": 886410535.0
+        "usd_1m": 904090770.0
       },
       "1w_to_1m": {
         "series_id": "age_1w_to_1m_realized_profit_sum_1m",
-        "usd_1m": 4397527.0
+        "usd_1m": 11538506.0
       },
       "1m_to_2m": {
         "series_id": "age_1m_to_2m_realized_profit_sum_1m",
-        "usd_1m": 16139956.0
+        "usd_1m": 15151269.0
       },
       "2m_to_3m": {
         "series_id": "age_2m_to_3m_realized_profit_sum_1m",
-        "usd_1m": 254547437.0
+        "usd_1m": 246322861.0
       },
       "3m_to_4m": {
         "series_id": "age_3m_to_4m_realized_profit_sum_1m",
-        "usd_1m": 424546966.0
+        "usd_1m": 345568168.0
       },
       "4m_to_5m": {
         "series_id": "age_4m_to_5m_realized_profit_sum_1m",
-        "usd_1m": 295466458.0
+        "usd_1m": 265418334.0
       },
       "5m_to_6m": {
         "series_id": "age_5m_to_6m_realized_profit_sum_1m",
-        "usd_1m": 105452873.0
+        "usd_1m": 105227399.0
       },
       "6m_to_9m": {
         "series_id": "age_6m_to_9m_realized_profit_sum_1m",
-        "usd_1m": 130698128.0
+        "usd_1m": 113019481.0
       },
       "9m_to_1y": {
         "series_id": "age_9m_to_1y_realized_profit_sum_1m",
-        "usd_1m": 14920731.0
+        "usd_1m": 14913724.0
       },
       "1y_to_18m": {
         "series_id": "age_1y_to_18m_realized_profit_sum_1m",
@@ -149,88 +149,88 @@
       },
       "18m_to_2y": {
         "series_id": "age_18m_to_2y_realized_profit_sum_1m",
-        "usd_1m": 301469.0
+        "usd_1m": 270507.0
       },
       "2y_to_3y": {
         "series_id": "age_2y_to_3y_realized_profit_sum_1m",
-        "usd_1m": 212541944.0
+        "usd_1m": 241422595.0
       },
       "3y_to_4y": {
         "series_id": "age_3y_to_4y_realized_profit_sum_1m",
-        "usd_1m": 724152053.0
+        "usd_1m": 722418648.0
       },
       "4y_to_5y": {
         "series_id": "age_4y_to_5y_realized_profit_sum_1m",
-        "usd_1m": 602953584.0
+        "usd_1m": 577400710.0
       },
       "5y_to_6y": {
         "series_id": "age_5y_to_6y_realized_profit_sum_1m",
-        "usd_1m": 335603981.0
+        "usd_1m": 341644609.0
       },
       "6y_to_7y": {
         "series_id": "age_6y_to_7y_realized_profit_sum_1m",
-        "usd_1m": 790168626.0
+        "usd_1m": 913717599.0
       },
       "7y_to_8y": {
         "series_id": "age_7y_to_8y_realized_profit_sum_1m",
-        "usd_1m": 192126553.0
+        "usd_1m": 196547262.0
       },
       "8y_to_10y": {
         "series_id": "age_8y_to_10y_realized_profit_sum_1m",
-        "usd_1m": 691031694.0
+        "usd_1m": 704346691.0
       },
       "10y_to_12y": {
         "series_id": "age_10y_to_12y_realized_profit_sum_1m",
-        "usd_1m": 101105589.0
+        "usd_1m": 101566845.0
       },
       "12y_to_15y": {
         "series_id": "age_12y_to_15y_realized_profit_sum_1m",
-        "usd_1m": 94805314.0
+        "usd_1m": 88780246.0
       },
       "over_15y": {
         "series_id": "age_over_15y_realized_profit_sum_1m",
-        "usd_1m": 31402927.0
+        "usd_1m": 31627342.0
       }
     }
   },
   "profit_loss": {
     "supply_in_profit_share": {
-      "as_of": "2026-11-30",
-      "value": 44.64,
-      "pctile_365d": 1.6
+      "as_of": "2026-12-01",
+      "value": 45.21,
+      "pctile_365d": 2.2
     },
     "sth_supply_in_profit_share": {
-      "as_of": "2026-11-30",
-      "value": 8.09,
-      "pctile_365d": 13.7
+      "as_of": "2026-12-01",
+      "value": 9.95,
+      "pctile_365d": 16.4
     },
     "lth_supply_in_profit_share": {
-      "as_of": "2026-11-30",
-      "value": 53.81,
-      "pctile_365d": 1.1
+      "as_of": "2026-12-01",
+      "value": 54.12,
+      "pctile_365d": 2.2
     },
     "unrealized_loss": {
-      "as_of": "2026-11-30",
-      "value": 264423043424.42,
-      "pctile_365d": 94.2
+      "as_of": "2026-12-01",
+      "value": 260649152360.66,
+      "pctile_365d": 92.6
     },
     "sth_unrealized_loss": {
-      "as_of": "2026-11-30",
-      "value": 49422987364.39,
-      "pctile_365d": 66.6
+      "as_of": "2026-12-01",
+      "value": 48234228025.84,
+      "pctile_365d": 65.8
     },
     "lth_unrealized_loss": {
-      "as_of": "2026-11-30",
-      "value": 215000056060.03,
-      "pctile_365d": 84.7
+      "as_of": "2026-12-01",
+      "value": 212414924334.82,
+      "pctile_365d": 81.6
     },
     "realized_cap": {
-      "as_of": "2026-11-30",
-      "value": 1064228935116.54,
-      "pctile_365d": 16.2
+      "as_of": "2026-12-01",
+      "value": 1063385083559.52,
+      "pctile_365d": 13.4
     },
     "realized_cap_in_profit_share": {
-      "value_pct": 12.94,
+      "value_pct": 13.62,
       "series_ids": [
         "profit_0_to_10_percent_realized_cap",
         "profit_10_to_20_percent_realized_cap",
@@ -260,92 +260,92 @@
       "vocdd_sum_1m"
     ],
     "coindays_destroyed_sum_1m": {
-      "as_of": "2026-11-30",
-      "value": 416121537.0,
-      "pctile_365d": 76.7,
-      "pctile_4y": 63.8
+      "as_of": "2026-12-01",
+      "value": 426050552.0,
+      "pctile_365d": 78.6,
+      "pctile_4y": 65.5
     },
     "lth_coindays_destroyed_sum_1m": {
-      "as_of": "2026-11-30",
-      "value": 364260612.0,
-      "pctile_365d": 77.3,
-      "pctile_4y": 64.3
+      "as_of": "2026-12-01",
+      "value": 374023974.0,
+      "pctile_365d": 80.3,
+      "pctile_4y": 66.8
     },
     "lth_coindays_destroyed_sum_1w": {
-      "as_of": "2026-11-30",
-      "value": 99169646.0,
-      "pctile_365d": 92.9,
-      "pctile_4y": 76.0
+      "as_of": "2026-12-01",
+      "value": 104782242.0,
+      "pctile_365d": 94.5,
+      "pctile_4y": 78.0
     },
     "vocdd_sum_1m": {
-      "as_of": "2026-11-30",
-      "value": 1385081.0,
-      "pctile_365d": 58.4,
-      "pctile_4y": 59.8
+      "as_of": "2026-12-01",
+      "value": 1403235.0,
+      "pctile_365d": 60.8,
+      "pctile_4y": 60.8
     }
   },
   "mri_bands": {
     "source": "https://charts-cdn.checkonchain.com/btconchain/pricing/meanreversion_bands/meanreversion_bands_light.html",
     "note": "Check's published MRI bands chart. Whether it is his point-in-time (no-hindsight) variant is not confirmed.",
     "Q25": {
-      "as_of": "2026-11-30",
-      "value": 70776
+      "as_of": "2026-12-01",
+      "value": 70688
     },
     "Q50": {
-      "as_of": "2026-11-30",
-      "value": 89299
+      "as_of": "2026-12-01",
+      "value": 89188
     },
     "Q75": {
-      "as_of": "2026-11-30",
-      "value": 123267
+      "as_of": "2026-12-01",
+      "value": 123164
     },
     "rule": "Check: buy below Q25, start DCA-selling above Q75."
   },
   "urpd": {
-    "as_of": "2026-11-30",
-    "close": 59452.01,
-    "realized_cap_share_58k_70k_pct": 21.45,
-    "realized_cap_share_below_70k_pct": 32.24,
+    "as_of": "2026-12-01",
+    "close": 59686.81,
+    "realized_cap_share_58k_70k_pct": 21.75,
+    "realized_cap_share_below_70k_pct": 32.52,
     "check_ref": "Check: 25% of realized cap has formed every bear floor; 26.5% sits $58k-$70k (his figure). Bitview below-$70k cumulative share is the closer match to his number.",
     "sth_top_clusters_1k": [
       {
         "floor": 81000,
-        "btc": 409490
+        "btc": 408453
+      },
+      {
+        "floor": 60000,
+        "btc": 361181
       },
       {
         "floor": 63000,
-        "btc": 326196
+        "btc": 323178
       },
       {
         "floor": 64000,
-        "btc": 297761
+        "btc": 294806
       },
       {
         "floor": 59000,
-        "btc": 267511
+        "btc": 266269
       },
       {
-        "floor": 77000,
-        "btc": 233077
-      },
-      {
-        "floor": 58000,
-        "btc": 229327
+        "floor": 83000,
+        "btc": 227404
       }
     ],
-    "sth_btc_63k_68k": 744480,
-    "sth_btc_71k_73k": 89180,
-    "sth_supply": 4036006,
-    "source": "https://bitview.space/api/urpd/{all,sth}/2026-11-30",
+    "sth_btc_63k_68k": 738198,
+    "sth_btc_71k_73k": 88702,
+    "sth_supply": 4059482,
+    "source": "https://bitview.space/api/urpd/{all,sth}/2026-12-01",
     "sth_cutoff": "Bitview STH = <150d"
   },
   "hashrate": {
-    "as_of": "2026-11-30",
-    "hashrate_sma_1m_ehs": 999.9,
+    "as_of": "2026-12-01",
+    "hashrate_sma_1m_ehs": 995.2,
     "hashrate_ath_ehs": 1365.6,
-    "pct_of_ath": 73.2,
+    "pct_of_ath": 72.9,
     "sma_1m_peak_ehs": 1116.1,
-    "pct_of_sma_1m_peak": 89.6,
+    "pct_of_sma_1m_peak": 89.2,
     "series_ids": [
       "hashrate_sma_1m",
       "hashrate_ath"

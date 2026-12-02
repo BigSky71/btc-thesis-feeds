@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "feed_id": "funding_watch",
-  "as_of": "2026-11-30",
+  "as_of": "2026-12-01",
   "overall_severity": "elevated",
   "overall_detail": "MOVE on/above ~80 fragile line, under the 100 stress line \u2014 plumbing accident residual live; size BTD cautiously",
-  "move": 94.37,
-  "move_as_of": "2026-11-30",
-  "move_recent_high_5d": 100.91,
-  "sofr_pct": 3.98,
-  "sofr_as_of": "2026-11-27",
-  "ust_2y_pct": 4.69,
-  "ust_2y_as_of": "2026-11-27",
+  "move": 90.55,
+  "move_as_of": "2026-12-01",
+  "move_recent_high_5d": 98.84,
+  "sofr_pct": 4.03,
+  "sofr_as_of": "2026-11-30",
+  "ust_2y_pct": 4.74,
+  "ust_2y_as_of": "2026-11-30",
   "ust2y_minus_sofr_bp": 71.0,
   "sofr_minus_2y_bp": -71.0,
   "bills_share_pct": 22.96,
@@ -37,19 +37,19 @@
     {
       "id": "move",
       "title": "MOVE",
-      "value": 94.37,
+      "value": 90.55,
       "unit": "index",
-      "as_of": "2026-11-30",
-      "detail": "94.4 \u00b7 fragile (\u226580), under 100 stress \u00b7 lines ~80 fragile \u00b7 100 stress \u00b7 ~135 Howell recession",
+      "as_of": "2026-12-01",
+      "detail": "90.6 \u00b7 fragile (\u226580), under 100 stress \u00b7 lines ~80 fragile \u00b7 100 stress \u00b7 ~135 Howell recession",
       "severity": "elevated"
     },
     {
       "id": "sofr",
       "title": "SOFR",
-      "value": 3.98,
+      "value": 4.03,
       "unit": "pct",
-      "as_of": "2026-11-27",
-      "detail": "3.98% effective",
+      "as_of": "2026-11-30",
+      "detail": "4.03% effective",
       "severity": "neutral"
     },
     {
@@ -57,14 +57,14 @@
       "title": "2y \u2212 SOFR",
       "value": 71.0,
       "unit": "bp",
-      "as_of": "2026-11-27",
-      "detail": "+71.0bp \u00b7 2y above SOFR (market expects higher rates / tighter) \u00b7 as of Nov 27",
+      "as_of": "2026-11-30",
+      "detail": "+71.0bp \u00b7 2y above SOFR (market expects higher rates / tighter) \u00b7 as of Nov 30",
       "severity": "elevated",
       "components": {
-        "sofr_pct": 3.98,
-        "ust_2y_pct": 4.69,
+        "sofr_pct": 4.03,
+        "ust_2y_pct": 4.74,
         "ust_2y_source": "FRED DGS2",
-        "ust_2y_as_of": "2026-11-27"
+        "ust_2y_as_of": "2026-11-30"
       }
     },
     {
@@ -126,7 +126,7 @@
       "reserves"
     ]
   },
-  "refreshed_at_utc": "2026-12-01T12:52:50.208274+00:00",
+  "refreshed_at_utc": "2026-12-02T12:54:28.390696+00:00",
   "notes": [
     "Refreshed by refresh_funding_watch.py \u2014 do not invent prints."
   ]
