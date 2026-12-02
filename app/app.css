@@ -258,6 +258,10 @@ table.lows td:first-child { font-family: inherit; }
 .howell-body { font-size: 12px; font-weight: 500; color: var(--text); line-height: 1.4; }
 .howell-status { font-weight: 600; }
 #macroLegend { padding-top: 0; }
+#creditLegend { padding-top: 0; }
+#creditLegend .legend-cap { white-space: normal; overflow: visible; text-overflow: unset; }
+.credit-stat { font-size: 11px; color: var(--text2); padding: 3px 4px 2px 22px; line-height: 1.4; }
+.credit-stat-k { font-weight: 600; margin-right: 4px; }
 
 
 /* Buyers returning tab (mirrors Sellers) */

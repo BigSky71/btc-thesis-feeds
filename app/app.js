@@ -5,7 +5,7 @@
 (function () {
 'use strict';
 
-const WEB_VERSION = 'web 1.6.12';
+const WEB_VERSION = 'web 1.6.13';
 const CHART_VERSION = 'chart v2.34';
 const FEED_BASE = '../';                         // same-origin GitHub Pages copy of btc-thesis-feeds
 const RAW_BASE = 'https://raw.githubusercontent.com/BigSky71/btc-thesis-feeds/main/';
@@ -191,6 +191,17 @@ const DXY_STRESS_LABEL = 'DXY 105, dollar stress line';
 const DXY_STRESS_NOTE = 'Above about 105 is dollar stress, where things start to break (Check / Brent Johnson\'s 85–105 band). A stall or reversal at or below 105 is what Check watches for a relief rally.';
 const isMacroYield = id => id === 'ust10y' || id === 'ust2y' || id === 'sofr';
 
+const CREDIT_SERIES = [
+  { id: 'sp500', title: 'S&P 500', short: 'S&P 500', color: '#D5D8DE', width: 1.8 },
+  { id: 'ccc_tr', title: 'CCC & lower', short: 'CCC', color: '#D9443A', width: 1.8 },
+  { id: 'b_tr', title: 'B high yield', short: 'B', color: '#3B6FD9', width: 1.6 },
+  { id: 'bb_tr', title: 'BB high yield', short: 'BB', color: '#2FA36A', width: 1.6 },
+];
+const CREDIT_SID = Object.fromEntries(CREDIT_SERIES.map(s => [s.id, s]));
+const CREDIT_DEFAULT_ON = new Set(['sp500', 'ccc_tr', 'b_tr', 'bb_tr']);
+const CREDIT_COL = { sp500: 'sp500_v', ccc_tr: 'ccc_tr_v', b_tr: 'b_tr_v', bb_tr: 'bb_tr_v' };
+const CREDIT_NOTE = 'When the red CCC line pulls away below stocks and safer junk, credit is tightening, which is a warning. When red rejoins the rally, that confirms easing.';
+
 // ---------- ranges (ChartRange) ----------
 const RANGES = ['1H', '1D', '1W', '1M', '3M', '6M', '1Y', '2Y', '5Y', '10Y'];
 const isIntraday = r => r === '1H' || r === '1D' || r === '1W' || r === '1M';
@@ -301,6 +312,7 @@ const state = {
   bundle: null, chartError: null, loading: false,
   enabled: loadEnabled(),
   macroEnabled: loadMacroEnabled(),
+  creditEnabled: loadCreditEnabled(),
   sel: null,          // selected (inspected) unix time
   tab: 'overview',
   intradayCache: {},
@@ -339,6 +351,24 @@ function toggleMacro(id) {
   if (state.macroEnabled.has(id)) state.macroEnabled.delete(id);
   else state.macroEnabled.add(id);
   persistMacroEnabled(id);
+  renderChart();
+}
+function loadCreditEnabled() {
+  const set = new Set();
+  for (const s of CREDIT_SERIES) {
+    const v = localStorage.getItem('chart.enabledSeries.' + s.id);
+    if (v != null) { if (v === '1') set.add(s.id); }
+    else if (CREDIT_DEFAULT_ON.has(s.id)) set.add(s.id);
+  }
+  return set;
+}
+function persistCreditEnabled(id) {
+  try { localStorage.setItem('chart.enabledSeries.' + id, state.creditEnabled.has(id) ? '1' : '0'); } catch (e) { /* private mode */ }
+}
+function toggleCredit(id) {
+  if (state.creditEnabled.has(id)) state.creditEnabled.delete(id);
+  else state.creditEnabled.add(id);
+  persistCreditEnabled(id);
   renderChart();
 }
 
@@ -1348,6 +1378,10 @@ const chartCard = h(`<div class="card" id="chartCard">
   <div class="chart-wrap" id="chartWrap"><div class="chart-price" id="chartPrice"></div><div class="chart-vol" id="chartVol"></div><div class="chart-macro-head" id="chartMacroHead" hidden>Yields & dollar</div><div class="chart-macro" id="chartMacro" hidden></div><div class="chart-msg" id="chartMsg" hidden></div></div>
   <div class="macro-note" id="chartMacroNote" hidden></div>
   <div class="legend" id="macroLegend" hidden></div>
+  <div class="chart-macro-head" id="chartCreditHead" hidden>Credit vs stocks</div>
+  <div class="chart-macro" id="chartCredit" hidden></div>
+  <div class="macro-note" id="chartCreditNote" hidden></div>
+  <div class="legend" id="creditLegend" hidden></div>
   <div id="chartBanner"></div>
   <div class="legend" id="legend"></div>
   <div class="floor-btn-row" id="floorBtnRow" hidden><button class="floor-btn" id="floorBtn">⟲ Support floors history</button></div>
@@ -1365,9 +1399,13 @@ chartCard.querySelector('#macroLegend').addEventListener('click', e => {
   const b = e.target.closest('[data-mid]'); if (!b || b.disabled) return;
   toggleMacro(b.dataset.mid);
 });
+chartCard.querySelector('#creditLegend').addEventListener('click', e => {
+  const b = e.target.closest('[data-cid]'); if (!b || b.disabled) return;
+  toggleCredit(b.dataset.cid);
+});
 chartCard.querySelector('#floorBtn').addEventListener('click', () => openFloorSheet());
 
-let uPrice = null, uVol = null, uMacro = null, chartData = null;
+let uPrice = null, uVol = null, uMacro = null, uCredit = null, chartData = null;
 const AXIS_FONT = '11px ui-monospace, SFMono-Regular, Menlo, monospace';
 const XAXIS_FONT = '11px -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif';
 const measureCtx = document.createElement('canvas').getContext('2d');
@@ -1389,6 +1427,25 @@ function xAxisValues(range) {
     if (range === '1Y' || range === '2Y') return mo === 0 ? String(yr) : MON[mo];
     return String(yr);
   });
+}
+function creditXValues(range) {
+  const inner = xAxisValues(range);
+  return (u, splits) => {
+    const labels = inner(u, splits);
+    if (isIntraday(range)) return labels;
+    let lastYr = null;
+    return splits.map((t, i) => {
+      const d = new Date(t * 1000);
+      const yr = d.getUTCFullYear();
+      const lab = labels[i];
+      if (lastYr !== yr) {
+        lastYr = yr;
+        if (!lab || lab === String(yr)) return String(yr);
+        return `${lab} ${yr}`;
+      }
+      return lab;
+    });
+  };
 }
 function axisUSD(v) { return v >= 1000 ? usd(v) : '$' + Math.round(v); }
 
@@ -1427,6 +1484,63 @@ function macroValueAt(id, t) {
   if (pts[i].t <= t) return pts[i].v;
   return i > 0 ? pts[i - 1].v : null;
 }
+function hasCreditFeed() {
+  const j = state.feeds['credit_history.json'];
+  return !!(j && Array.isArray(j.t) && j.t.length && (j.sp500_v || j.ccc_tr_v));
+}
+function showCreditPanel() { return state.tab === 'chart' && hasCreditFeed(); }
+function creditPoints(id) {
+  const j = state.feeds['credit_history.json'];
+  const col = CREDIT_COL[id];
+  if (!j || !col || !Array.isArray(j[col])) return [];
+  const out = [];
+  for (let i = 0; i < j.t.length; i++) if (isNum(j[col][i])) out.push({ t: j.t[i], v: j[col][i] });
+  return out;
+}
+function creditValueAt(id, t) {
+  const pts = creditPoints(id);
+  if (!pts.length) return null;
+  const i = nearestIdx(pts, t);
+  if (i < 0) return null;
+  if (pts[i].t <= t) return pts[i].v;
+  return i > 0 ? pts[i - 1].v : null;
+}
+// Rebase a daily series to 100 at the left edge of the visible range. Uses the last
+// official print on or before the left edge (or the first print inside the window).
+// Holding to the window edges repeats that print; it does not invent a new one.
+function rebaseTo100(points, xd0, xd1) {
+  if (!points.length || xd1 < xd0) return { pts: [], change: null, base: null };
+  let base = null;
+  for (const p of points) { if (p.t <= xd0) base = p; else break; }
+  if (!base) {
+    for (const p of points) { if (p.t >= xd0 && p.t <= xd1) { base = p; break; } }
+  }
+  if (!base || !(base.v > 0)) return { pts: [], change: null, base: null };
+  const v0 = base.v;
+  const t0 = Math.max(base.t, xd0);
+  const out = [{ t: t0, v: 100 }];
+  let lastReal = 100;
+  for (const p of points) {
+    if (p.t > t0 && p.t <= xd1 && p.v > 0) {
+      lastReal = 100 * p.v / v0;
+      out.push({ t: p.t, v: lastReal });
+    }
+  }
+  if (out.length && out[out.length - 1].t < xd1) out.push({ t: xd1, v: lastReal });
+  return { pts: out, change: lastReal - 100, base: v0 };
+}
+function creditRebaseAt(id, t, xd0, xd1) {
+  const rb = rebaseTo100(creditPoints(id), xd0, xd1);
+  if (!rb.pts.length || t == null) return null;
+  let v = null;
+  for (const p of rb.pts) { if (p.t <= t) v = p.v; else break; }
+  return v;
+}
+function fmtCreditCh(ch) {
+  if (!isNum(ch)) return 'n/a';
+  const s = (ch >= 0 ? '+' : '−') + fx(Math.abs(ch), 1) + '%';
+  return s;
+}
 function gutterWidthText(sample) {
   measureCtx.font = AXIS_FONT;
   return Math.ceil(measureCtx.measureText(sample).width) + 14;
@@ -1463,14 +1577,16 @@ function computeView() {
     else sOpts.push({ label: def.short, stroke: def.color, width: def.width, dash: def.dash || undefined, spanGaps: true, points: { show: false } });
   }
   const withMacro = showMacroPanel();
-  const leftG = withMacro ? gutterWidthText('0.00%') : 0;
+  const withCredit = showCreditPanel();
+  const leftG = (withMacro || withCredit) ? Math.max(withMacro ? gutterWidthText('0.00%') : 0, withCredit ? gutterWidthText('000') : 0) : 0;
   const rightG = Math.max(gutterWidth(domain[1]), withMacro ? gutterWidthText('120.00') : 0);
   const b = state.bundle;
   const vols = aggregateVolume(b.volumePoints, state.range).filter(p => p.t >= xd[0] - 40 * DAY && p.t <= xd[1]);
   const vmax = vols.length ? Math.max(...vols.map(p => p.v)) : 1;
   const macroOn = withMacro ? MACRO_SERIES.map(s => s.id).filter(id => state.macroEnabled.has(id) && macroPoints(id).length).join(',') : '';
-  const sig = plot.map(p => p.id).join(',') + '|' + leftG + '|' + rightG + '|' + (vols.length > 0) + '|' + state.range + '|' + withMacro + '|' + macroOn + '|' + zoneSig;
-  return { domain, xd, plot, xs, data, sOpts, gutter: rightG, leftG, rightG, withMacro, vols, vmax, sig };
+  const creditOn = withCredit ? CREDIT_SERIES.map(s => s.id).filter(id => state.creditEnabled.has(id) && creditPoints(id).length).join(',') : '';
+  const sig = plot.map(p => p.id).join(',') + '|' + leftG + '|' + rightG + '|' + (vols.length > 0) + '|' + state.range + '|' + withMacro + '|' + macroOn + '|' + withCredit + '|' + creditOn + '|' + zoneSig;
+  return { domain, xd, plot, xs, data, sOpts, gutter: rightG, leftG, rightG, withMacro, withCredit, vols, vmax, sig };
 }
 function liveRedraw() {
   if (!uPrice || !view || !state.bundle || !visibleSeries().length) { renderChart(); return; }
@@ -1484,16 +1600,24 @@ function liveRedraw() {
     const md = buildMacroData(v.xd);
     uMacro.setData(md.data);
   } else if (uMacro) { renderChart(); return; }
+  if (v.withCredit) {
+    if (!uCredit) { renderChart(); return; }
+    const cd = buildCreditData(v.xd);
+    if (!cd) { renderChart(); return; }
+    uCredit.setData(cd.data);
+  } else if (uCredit) { renderChart(); return; }
   if (state.sel != null) {
     syncing = true;
     uPrice.setCursor({ left: uPrice.valToPos(state.sel, 'x'), top: 10 });
     if (uVol) uVol.setCursor({ left: uVol.valToPos(state.sel, 'x'), top: 10 });
     if (uMacro) uMacro.setCursor({ left: uMacro.valToPos(state.sel, 'x'), top: 10 });
+    if (uCredit) uCredit.setCursor({ left: uCredit.valToPos(state.sel, 'x'), top: 10 });
     syncing = false;
   }
   chartCard.querySelector('#chartBanner').innerHTML = bannerHTML(soWhat());
   renderLegend();
   renderMacroLegend();
+  renderCreditLegend();
 }
 
 function hatchFill(ctx, x, y, w, h, color) {
@@ -1557,18 +1681,19 @@ function renderChart() {
   if (uPrice) { uPrice.destroy(); uPrice = null; }
   if (uVol) { uVol.destroy(); uVol = null; }
   if (uMacro) { uMacro.destroy(); uMacro = null; }
+  if (uCredit) { uCredit.destroy(); uCredit = null; }
   const vis = visibleSeries();
   if (!b || !vis.length) {
     priceEl.hidden = volEl.hidden = true; msg.hidden = false;
     msg.className = 'chart-msg' + (state.chartError ? ' err' : '');
     msg.textContent = state.chartError ? state.chartError : (state.loading ? 'Loading…' : 'No series for this range yet.');
-    hideMacroPlot(); renderLegend(); renderMacroLegend(); renderNotes();
+    hideMacroPlot(); hideCreditPlot(); renderLegend(); renderMacroLegend(); renderCreditLegend(); renderNotes();
     return;
   }
   priceEl.hidden = false; msg.hidden = true;
   const v = computeView();
   view = v;
-  const { domain, xd, data, sOpts, gutter, leftG, rightG, withMacro } = v;
+  const { domain, xd, data, sOpts, gutter, leftG, rightG, withMacro, withCredit } = v;
   const width = Math.max(200, chartCard.querySelector('#chartWrap').clientWidth);
   const priceH = Math.max(240, Math.min(420, Math.round(width * 0.62)));
   const leftAxis = leftG ? [{ side: 3, size: leftG, grid: { show: false }, ticks: { show: false }, values: () => [], stroke: 'transparent' }] : [];
@@ -1632,7 +1757,9 @@ function renderChart() {
   attachTouch(uPrice); if (uVol) attachTouch(uVol);
   if (withMacro) renderMacroPlot(common, leftAxis, leftG, rightG, width, xd);
   else hideMacroPlot();
-  renderLegend(); renderMacroLegend(); renderNotes();
+  if (withCredit) renderCreditPlot(common, leftAxis, leftG, rightG, width, xd);
+  else hideCreditPlot();
+  renderLegend(); renderMacroLegend(); renderCreditLegend(); renderNotes();
 }
 
 // Selection: hover (mouse) or press-drag (touch) only moves a rule and updates the bottom legend.
@@ -1642,7 +1769,7 @@ function onCursor(u, which) {
   const left = u.cursor.left;
   let t = null;
   if (left != null && left >= 0 && u.cursor.idx != null) t = u.posToVal(left, 'x');
-  const others = [uPrice, uVol, uMacro].filter(o => o && o !== u);
+  const others = [uPrice, uVol, uMacro, uCredit].filter(o => o && o !== u);
   if (others.length) {
     syncing = true;
     for (const other of others) {
@@ -1651,7 +1778,7 @@ function onCursor(u, which) {
     }
     syncing = false;
   }
-  if (t !== state.sel) { state.sel = t; if (!legendRAF) legendRAF = requestAnimationFrame(() => { legendRAF = 0; renderLegend(); renderMacroLegend(); }); }
+  if (t !== state.sel) { state.sel = t; if (!legendRAF) legendRAF = requestAnimationFrame(() => { legendRAF = 0; renderLegend(); renderMacroLegend(); renderCreditLegend(); }); }
 }
 function attachTouch(u) {
   const over = u.over;
@@ -1707,6 +1834,9 @@ function renderNotes() {
   if (showMacroPanel()) {
     const j = state.feeds['macro_history.json'];
     notes.push(`<div>Yields & dollar (daily): US 10-year from FRED DGS10${j && j.ust10y && j.ust10y.source && j.ust10y.source.includes('^TNX') ? ', latest session from Yahoo ^TNX until FRED publishes it' : ''}. US 2-year from FRED DGS2. SOFR from the NY Fed. Dollar index is DXY (Yahoo DX-Y.NYB). The dashed line is DXY 105, a dollar-stress reference (Check / Brent Johnson's 85–105 band).</div>`);
+  }
+  if (showCreditPanel()) {
+    notes.push('<div>Credit vs stocks (daily): S&P 500 from FRED SP500. ICE BofA CCC & lower, B, and BB high-yield total-return indexes from FRED (BAMLHYH0A3CMTRIV, BAMLHYH0A2BTRIV, BAMLHYH0A1BBTRIV). Lines are rebased to 100 at the start of the visible range. CCC and BB effective yields (BAMLH0A3HYCEY, BAMLH0A1HYBBEY) are the readout source for the yield gap.</div>');
   }
   if (state.chartError && b) notes.push(`<div class="c-warn">${esc(state.chartError)}</div>`);
   chartCard.querySelector('#chartNotes').innerHTML = notes.join('');
@@ -1879,6 +2009,157 @@ function renderMacroCard() {
 }
 
 let chartGen = 0;
+
+function hideCreditPlot() {
+  const head = chartCard.querySelector('#chartCreditHead');
+  const el = chartCard.querySelector('#chartCredit');
+  const legend = chartCard.querySelector('#creditLegend');
+  const note = chartCard.querySelector('#chartCreditNote');
+  if (head) head.hidden = true;
+  if (el) el.hidden = true;
+  if (legend) legend.hidden = true;
+  if (note) note.hidden = true;
+  if (uCredit) { uCredit.destroy(); uCredit = null; }
+}
+function buildCreditData(xd) {
+  const series = [{}];
+  const dataX = [];
+  const dataY = [];
+  const on = [];
+  const ts = new Set();
+  const rebased = {};
+  for (const def of CREDIT_SERIES) {
+    const rb = rebaseTo100(creditPoints(def.id), xd[0], xd[1]);
+    rebased[def.id] = rb;
+    if (state.creditEnabled.has(def.id) && rb.pts.length) {
+      on.push(def);
+      for (const p of rb.pts) ts.add(p.t);
+    }
+  }
+  if (!on.length) return null;
+  const xs = [...ts].sort((a, c) => a - c);
+  const data = [xs];
+  for (const def of on) {
+    const index = new Map(rebased[def.id].pts.map(p => [p.t, p.v]));
+    // step-hold across the shared timestamp grid
+    const arr = new Array(xs.length).fill(null);
+    let last = null;
+    let i = 0;
+    const pts = rebased[def.id].pts;
+    for (let k = 0; k < xs.length; k++) {
+      while (i < pts.length && pts[i].t <= xs[k]) { last = pts[i].v; i++; }
+      arr[k] = last;
+    }
+    data.push(arr);
+    series.push({ label: def.short, stroke: def.color, width: def.width, spanGaps: true, points: { show: false } });
+  }
+  const vals = [];
+  for (let i = 1; i < data.length; i++) for (const v of data[i]) if (isNum(v)) vals.push(v);
+  const yRange = yPadRange(vals, 4);
+  return { data, series, yRange, on, rebased };
+}
+function renderCreditPlot(common, leftAxis, leftG, rightG, width, xd) {
+  const el = chartCard.querySelector('#chartCredit');
+  const head = chartCard.querySelector('#chartCreditHead');
+  const legend = chartCard.querySelector('#creditLegend');
+  if (!el) return;
+  const cd = buildCreditData(xd);
+  if (!cd) { hideCreditPlot(); return; }
+  if (head) head.hidden = false;
+  el.hidden = false;
+  if (legend) legend.hidden = false;
+  if (uCredit) { uCredit.destroy(); uCredit = null; }
+  const axes = [
+    { stroke: T.text2, font: XAXIS_FONT, grid: { stroke: T.grid, width: 0.5 }, ticks: { show: false }, size: 26, space: Math.max(48, width / 8), values: creditXValues(state.range) },
+    { side: 3, scale: 'y', size: leftG, gap: 4, stroke: T.text2, font: AXIS_FONT,
+      grid: { stroke: T.gridY, width: 0.5 }, ticks: { show: false }, space: 28,
+      values: (u, vals) => vals.map(v => isNum(v) ? String(Math.round(v)) : '') },
+    { side: 1, size: rightG, gap: 4, stroke: 'transparent', font: AXIS_FONT,
+      grid: { show: false }, ticks: { show: false }, values: () => [] },
+  ];
+  uCredit = new uPlot({
+    ...common, height: 168, padding: [6, 0, 0, 4],
+    scales: { ...common.scales, y: { range: () => cd.yRange } },
+    axes,
+    series: cd.series,
+    hooks: { setCursor: [u => onCursor(u, 'credit')] },
+  }, cd.data, el);
+  attachTouch(uCredit);
+}
+function creditYieldReadout() {
+  const j = state.feeds['credit_history.json'] || {};
+  const gap = j.ccc_bb_gap;
+  const ccc = (j.ccc_yield && j.ccc_yield.latest) || (gap ? { value: gap.ccc_yield, date: gap.date } : null);
+  if (state.sel != null) {
+    const cccV = creditScalarAt('ccc_yield_v', state.sel);
+    const bbV = creditScalarAt('bb_yield_v', state.sel);
+    if (isNum(cccV) && isNum(bbV)) {
+      return { ccc: cccV, gap: Math.round((cccV - bbV) * 100) / 100, asOf: null, inspecting: true };
+    }
+  }
+  if (gap && isNum(gap.value) && isNum(gap.ccc_yield)) {
+    return { ccc: gap.ccc_yield, gap: gap.value, asOf: gap.date, inspecting: false };
+  }
+  if (ccc && isNum(ccc.value)) return { ccc: ccc.value, gap: null, asOf: ccc.date, inspecting: false };
+  return null;
+}
+function creditScalarAt(col, t) {
+  const j = state.feeds['credit_history.json'];
+  if (!j || !Array.isArray(j.t) || !Array.isArray(j[col]) || t == null) return null;
+  let v = null;
+  for (let i = 0; i < j.t.length; i++) {
+    if (j.t[i] <= t && isNum(j[col][i])) v = j[col][i];
+    else if (j.t[i] > t) break;
+  }
+  return v;
+}
+function renderCreditLegend() {
+  const el = chartCard.querySelector('#creditLegend');
+  if (!el) return;
+  const noteEl = chartCard.querySelector('#chartCreditNote');
+  if (!showCreditPanel()) {
+    el.hidden = true;
+    if (noteEl) noteEl.hidden = true;
+    return;
+  }
+  el.hidden = false;
+  const xd = view ? view.xd : (typeof xDomain === 'function' ? xDomain() : null);
+  const rangeLabel = xd ? `since ${fmtUTCDate(xd[0])}` : 'over the visible range';
+  let cap;
+  if (state.sel != null) cap = `Inspecting · ${isIntraday(state.range) ? fmtDate(state.sel, true) : fmtUTCDate(state.sel)} · change from the start of this range`;
+  else cap = `Rebased to 100 at the left edge · change ${rangeLabel}`;
+  const rows = CREDIT_SERIES.map(def => {
+    const raw = creditPoints(def.id);
+    const available = raw.length > 0;
+    const on = state.creditEnabled.has(def.id) && available;
+    let value = null;
+    if (available && xd) {
+      const rb = rebaseTo100(raw, xd[0], xd[1]);
+      if (state.sel != null) {
+        const v = creditRebaseAt(def.id, state.sel, xd[0], xd[1]);
+        value = isNum(v) ? v - 100 : null;
+      } else value = rb.change;
+    }
+    const dot = available ? def.color : 'rgba(255,255,255,0.19)';
+    const val = available && isNum(value) ? `<span class="lval" style="color:${on ? def.color : T.text2}">${fmtCreditCh(value)}</span>` : (!available ? '<span class="lna">n/a</span>' : '');
+    return `<button class="lrow" data-cid="${def.id}" ${available ? '' : 'disabled'} aria-pressed="${on}">
+      <span class="ldot" style="background:${dot};opacity:${on ? 1 : 0.35}"></span>
+      <span class="ltitle" style="color:${available ? T.text : T.text2}">${esc(def.title)}</span>${val}${on ? ICON.check(def.color) : ICON.circle(T.text2)}</button>`;
+  }).join('');
+  const y = creditYieldReadout();
+  let stats = '';
+  if (y && isNum(y.ccc)) {
+    const when = y.inspecting ? 'at this date' : (y.asOf ? `as of ${shortDateISO(y.asOf) || y.asOf}` : '');
+    const gap = isNum(y.gap) ? ` · CCC minus BB ${fx(y.gap, 2)} pp` : '';
+    stats = `<div class="credit-stat"><span class="credit-stat-k">CCC yield</span> ${fx(y.ccc, 2)}%${gap}${when ? ` · ${esc(when)}` : ''}</div>`;
+  }
+  el.innerHTML = `<div class="legend-cap">${esc(cap)}</div>${rows}${stats}`;
+  if (noteEl) {
+    noteEl.hidden = false;
+    noteEl.textContent = CREDIT_NOTE;
+  }
+}
+
 async function refreshChart() {
   const gen = ++chartGen;
   state.loading = true; setSpinner();
@@ -4719,7 +5000,7 @@ function setTab(tab) {
 }
 $('#tabbar').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) setTab(b.dataset.tab); });
 
-const FEEDS = ['price_history.json', 'checkonchain_overlays.json', 'bull_levels.json', 'bull_watch.json', 'support_floors.json', 'btd_watch.json', 'etf_watch.json', 'funding_watch.json', 'sth_exhaustion.json', 'macro_history.json', 'liquidity_history.json', 'buyer_exhaustion.json', 'banner_levels.json', 'buyer_cushion.json', 'cointime_price.json'];
+const FEEDS = ['price_history.json', 'checkonchain_overlays.json', 'bull_levels.json', 'bull_watch.json', 'support_floors.json', 'btd_watch.json', 'etf_watch.json', 'funding_watch.json', 'sth_exhaustion.json', 'macro_history.json', 'liquidity_history.json', 'buyer_exhaustion.json', 'banner_levels.json', 'buyer_cushion.json', 'cointime_price.json', 'credit_history.json'];
 async function refreshAll() {
   if (state.feedsLoading) return;
   state.feedsLoading = true; setSpinner();
