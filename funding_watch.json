@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "feed_id": "funding_watch",
-  "as_of": "2026-12-01",
+  "as_of": "2026-12-02",
   "overall_severity": "elevated",
   "overall_detail": "MOVE on/above ~80 fragile line, under the 100 stress line \u2014 plumbing accident residual live; size BTD cautiously",
-  "move": 90.55,
-  "move_as_of": "2026-12-01",
-  "move_recent_high_5d": 98.84,
-  "sofr_pct": 4.03,
-  "sofr_as_of": "2026-11-30",
-  "ust_2y_pct": 4.74,
-  "ust_2y_as_of": "2026-11-30",
-  "ust2y_minus_sofr_bp": 71.0,
-  "sofr_minus_2y_bp": -71.0,
+  "move": 89.43,
+  "move_as_of": "2026-12-02",
+  "move_recent_high_5d": 97.54,
+  "sofr_pct": 4.02,
+  "sofr_as_of": "2026-12-01",
+  "ust_2y_pct": 4.84,
+  "ust_2y_as_of": "2026-12-01",
+  "ust2y_minus_sofr_bp": 82.0,
+  "sofr_minus_2y_bp": -82.0,
   "bills_share_pct": 22.96,
   "bills_share_corpus_pct": 22.2,
   "bills_target_pct": 30.0,
@@ -37,34 +37,34 @@
     {
       "id": "move",
       "title": "MOVE",
-      "value": 90.55,
+      "value": 89.43,
       "unit": "index",
-      "as_of": "2026-12-01",
-      "detail": "90.6 \u00b7 fragile (\u226580), under 100 stress \u00b7 lines ~80 fragile \u00b7 100 stress \u00b7 ~135 Howell recession",
+      "as_of": "2026-12-02",
+      "detail": "89.4 \u00b7 fragile (\u226580), under 100 stress \u00b7 lines ~80 fragile \u00b7 100 stress \u00b7 ~135 Howell recession",
       "severity": "elevated"
     },
     {
       "id": "sofr",
       "title": "SOFR",
-      "value": 4.03,
+      "value": 4.02,
       "unit": "pct",
-      "as_of": "2026-11-30",
-      "detail": "4.03% effective",
+      "as_of": "2026-12-01",
+      "detail": "4.02% effective",
       "severity": "neutral"
     },
     {
       "id": "sofr_minus_2y",
       "title": "2y \u2212 SOFR",
-      "value": 71.0,
+      "value": 82.0,
       "unit": "bp",
-      "as_of": "2026-11-30",
-      "detail": "+71.0bp \u00b7 2y above SOFR (market expects higher rates / tighter) \u00b7 as of Nov 30",
+      "as_of": "2026-12-01",
+      "detail": "+82.0bp \u00b7 2y above SOFR (market expects higher rates / tighter) \u00b7 as of Dec 1",
       "severity": "elevated",
       "components": {
-        "sofr_pct": 4.03,
-        "ust_2y_pct": 4.74,
+        "sofr_pct": 4.02,
+        "ust_2y_pct": 4.84,
         "ust_2y_source": "FRED DGS2",
-        "ust_2y_as_of": "2026-11-30"
+        "ust_2y_as_of": "2026-12-01"
       }
     },
     {
@@ -126,7 +126,7 @@
       "reserves"
     ]
   },
-  "refreshed_at_utc": "2026-12-02T12:54:28.390696+00:00",
+  "refreshed_at_utc": "2026-12-03T12:51:11.818904+00:00",
   "notes": [
     "Refreshed by refresh_funding_watch.py \u2014 do not invent prints."
   ]
