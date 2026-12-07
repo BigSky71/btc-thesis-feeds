@@ -1,24 +1,24 @@
 {
   "schema_version": 1,
   "feed_id": "funding_watch",
-  "as_of": "2026-12-03",
+  "as_of": "2026-12-04",
   "overall_severity": "elevated",
   "overall_detail": "MOVE on/above ~80 fragile line, under the 100 stress line \u2014 plumbing accident residual live; size BTD cautiously",
-  "move": 92.72,
-  "move_as_of": "2026-12-03",
-  "move_recent_high_5d": 95.3,
-  "sofr_pct": 3.99,
-  "sofr_as_of": "2026-12-02",
+  "move": 90.43,
+  "move_as_of": "2026-12-04",
+  "move_recent_high_5d": 94.37,
+  "sofr_pct": 3.93,
+  "sofr_as_of": "2026-12-03",
   "ust_2y_pct": 4.86,
-  "ust_2y_as_of": "2026-12-02",
-  "ust2y_minus_sofr_bp": 87.0,
-  "sofr_minus_2y_bp": -87.0,
-  "bills_share_pct": 22.96,
+  "ust_2y_as_of": "2026-12-03",
+  "ust2y_minus_sofr_bp": 93.0,
+  "sofr_minus_2y_bp": -93.0,
+  "bills_share_pct": 23.41,
   "bills_share_corpus_pct": 22.2,
   "bills_target_pct": 30.0,
-  "reserves_t": 2.964,
-  "reserves_as_of": "2026-11-25",
-  "reserves_note": "$2.96T \u00b7 13 weeks: flat +$0.039T from Aug 26 \u00b7 Flat near $3T \u2014 an early sign liquidity is bottoming. \u00b7 Fed reserve purchases off since Aug 14, 2026 \u00b7 as of Nov 25",
+  "reserves_t": 2.905,
+  "reserves_as_of": "2026-12-02",
+  "reserves_note": "$2.90T \u00b7 13 weeks: flat +$0.011T from Sep 2 \u00b7 Flat near $3T \u2014 an early sign liquidity is bottoming. \u00b7 Fed reserve purchases off since Aug 14, 2026 \u00b7 as of Dec 2",
   "thresholds": {
     "move_calm_below": 70,
     "move_watch_band": [
@@ -37,58 +37,58 @@
     {
       "id": "move",
       "title": "MOVE",
-      "value": 92.72,
+      "value": 90.43,
       "unit": "index",
-      "as_of": "2026-12-03",
-      "detail": "92.7 \u00b7 fragile (\u226580), under 100 stress \u00b7 lines ~80 fragile \u00b7 100 stress \u00b7 ~135 Howell recession",
+      "as_of": "2026-12-04",
+      "detail": "90.4 \u00b7 fragile (\u226580), under 100 stress \u00b7 lines ~80 fragile \u00b7 100 stress \u00b7 ~135 Howell recession",
       "severity": "elevated"
     },
     {
       "id": "sofr",
       "title": "SOFR",
-      "value": 3.99,
+      "value": 3.93,
       "unit": "pct",
-      "as_of": "2026-12-02",
-      "detail": "3.99% effective",
+      "as_of": "2026-12-03",
+      "detail": "3.93% effective",
       "severity": "neutral"
     },
     {
       "id": "sofr_minus_2y",
       "title": "2y \u2212 SOFR",
-      "value": 87.0,
+      "value": 93.0,
       "unit": "bp",
-      "as_of": "2026-12-02",
-      "detail": "+87.0bp \u00b7 2y above SOFR (market expects higher rates / tighter) \u00b7 as of Dec 2",
+      "as_of": "2026-12-03",
+      "detail": "+93.0bp \u00b7 2y above SOFR (market expects higher rates / tighter) \u00b7 as of Dec 3",
       "severity": "elevated",
       "components": {
-        "sofr_pct": 3.99,
+        "sofr_pct": 3.93,
         "ust_2y_pct": 4.86,
         "ust_2y_source": "FRED DGS2",
-        "ust_2y_as_of": "2026-12-02"
+        "ust_2y_as_of": "2026-12-03"
       }
     },
     {
       "id": "bills_share",
       "title": "Bills / debt",
-      "value": 22.96,
+      "value": 23.41,
       "unit": "pct_of_debt",
-      "as_of": "2026-10-31",
+      "as_of": "2026-11-30",
       "corpus_value_pct": 22.2,
       "target_pct": 30.0,
-      "detail": "23.0% of marketable debt \u00b7 climbing toward the 30% target \u00b7 as of Oct 31",
+      "detail": "23.4% of marketable debt \u00b7 climbing toward the 30% target \u00b7 as of Nov 30",
       "severity": "neutral"
     },
     {
       "id": "reserves",
       "title": "Reserves",
-      "value": 2.964,
+      "value": 2.905,
       "unit": "usd_trillions",
-      "as_of": "2026-11-25",
-      "change_13w_t": 0.039,
+      "as_of": "2026-12-02",
+      "change_13w_t": 0.011,
       "reading": "Flat near $3T \u2014 an early sign liquidity is bottoming.",
       "purchases_status": "off",
       "purchases_since": "2026-08-14",
-      "detail": "$2.96T \u00b7 13 weeks: flat +$0.039T from Aug 26 \u00b7 Flat near $3T \u2014 an early sign liquidity is bottoming. \u00b7 Fed reserve purchases off since Aug 14, 2026 \u00b7 as of Nov 25",
+      "detail": "$2.90T \u00b7 13 weeks: flat +$0.011T from Sep 2 \u00b7 Flat near $3T \u2014 an early sign liquidity is bottoming. \u00b7 Fed reserve purchases off since Aug 14, 2026 \u00b7 as of Dec 2",
       "severity": "neutral"
     }
   ],
@@ -126,7 +126,7 @@
       "reserves"
     ]
   },
-  "refreshed_at_utc": "2026-12-04T12:50:46.704505+00:00",
+  "refreshed_at_utc": "2026-12-07T12:48:44.916872+00:00",
   "notes": [
     "Refreshed by refresh_funding_watch.py \u2014 do not invent prints."
   ]
