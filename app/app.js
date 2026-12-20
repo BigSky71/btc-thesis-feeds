@@ -5,7 +5,7 @@
 (function () {
 'use strict';
 
-const WEB_VERSION = 'web 1.6.14';
+const WEB_VERSION = 'web 1.6.15';
 const CHART_VERSION = 'chart v2.34';
 const FEED_BASE = '../';                         // same-origin GitHub Pages copy of btc-thesis-feeds
 const RAW_BASE = 'https://raw.githubusercontent.com/BigSky71/btc-thesis-feeds/main/';
@@ -4035,12 +4035,16 @@ function buyPartDetails(f) {
   let eDetail = `14d ${fmtFlowM(E.sum14_usd_m, true)}, 28d ${fmtFlowM(E.sum28_usd_m, true)}.`;
   if (isNum(E.sum5_usd_m)) {
     const pct = isNum(E.sum5_pctile) ? ` (${fmtOrdinal(E.sum5_pctile)} percentile)` : '';
-    const when = E.sum5_as_of ? ` as of ${shortDateISO(E.sum5_as_of) || E.sum5_as_of}` : '';
-    eDetail += ` 5d ${fmtFlowM(E.sum5_usd_m)}${pct}${when}.`;
+    const provBit = E.provisional ? ' (provisional)' : '';
+    eDetail += ` 5d ${fmtFlowM(E.sum5_usd_m)}${pct}${provBit}.`;
   }
   eDetail += ' ' + buySincePhrase(eState, E.since);
   eDetail = eDetail.trim();
-  if (eAsOf && eAsOf !== asOfFeed) eDetail += ` As of ${shortDateISO(eAsOf) || eAsOf}.`;
+  // One as-of date for the row: the latest day the ETF figures run through (a weekend
+  // adds a zero day). Only shown when that is behind the gauge's own date.
+  // While the latest ETF day is still provisional, the 14d/28d sums stop at the last finalized day.
+  const eShown = E.provisional ? (eAsOf || E.sum5_as_of || null) : ([eAsOf, E.sum5_as_of].filter(Boolean).sort().pop() || null);
+  if (eShown && eShown !== asOfFeed) eDetail += ` As of ${shortDateISO(eShown) || eShown}.`;
 
   const C = parts.C || {};
   const cState = C.state || 'off';
