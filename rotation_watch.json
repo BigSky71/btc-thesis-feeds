@@ -1,6 +1,6 @@
 {
  "schema": "rotation_watch/v1",
- "refreshed_at_utc": "2026-12-22T12:47:30Z",
+ "refreshed_at_utc": "2026-12-23T12:48:16Z",
  "trigger": {
   "T_tech_outflow": "XLK creations/redemptions summed over 28 calendar days < 0",
   "E_btc_etf_inflow": "US spot BTC ETF net flows summed over 28 calendar days > 0",
@@ -8,22 +8,22 @@
   "score": "T + E + P; 3 ON, 2 Building, 1 Early, 0 Off; evaluated weekly (Fri) and on the latest day"
  },
  "current": {
-  "as_of": "2026-12-21",
-  "btc": 44996.0,
+  "as_of": "2026-12-22",
+  "btc": 47976.0,
   "score": 0,
   "state": "Off (0/3)",
   "premium": {
    "on": 0,
-   "as_of": "2026-12-21",
-   "daily_pct": -0.114,
-   "avg7_pct": -0.116,
-   "avg30_raw_pct": -0.109,
-   "avg30_adj_usdt_pct": -0.0023,
+   "as_of": "2026-12-22",
+   "daily_pct": -0.119,
+   "avg7_pct": -0.11,
+   "avg30_raw_pct": -0.107,
+   "avg30_adj_usdt_pct": -0.0018,
    "signal_uses": "USDT-adjusted 30d avg",
    "month_to_date_avg_pct": -0.1,
    "state_since": "2026-10-17",
-   "raw30_last_lower": "2026-12-20",
-   "adj30_last_lower": "2026-12-20"
+   "raw30_last_lower": "2026-12-21",
+   "adj30_last_lower": "2026-12-21"
   },
   "btc_etf": {
    "on": 0,
@@ -38,18 +38,18 @@
   },
   "tech_proxy": {
    "on": 0,
-   "as_of": "2026-12-21",
+   "as_of": "2026-12-22",
    "ticker": "XLK",
-   "last_day_usd": -160129877.0,
-   "last_day_date": "2026-12-21",
-   "sum_7d_usd": -221200861.0,
-   "sum_28d_usd": 1380714125.0,
-   "month_to_date_usd": 664835256.0,
+   "last_day_usd": 57670236.0,
+   "last_day_date": "2026-12-22",
+   "sum_7d_usd": -247116479.0,
+   "sum_28d_usd": 1218537848.0,
+   "month_to_date_usd": 722505491.0,
    "state_since": "2026-10-01"
   },
   "tech_crosscheck_qqq": {
-   "as_of": "2026-12-22",
-   "sum_28d_usd": 4771993015.0,
+   "as_of": "2026-12-23",
+   "sum_28d_usd": 4042674512.0,
    "agrees_with_xlk_sign": true,
    "source": "github.com/isaergun/etf-flows-data (issuer shares x price), Mar 2026+"
   }
@@ -962,18 +962,6 @@
   }
  ],
  "daily": [
-  {
-   "d": "2025-11-16",
-   "btc": 94184.0,
-   "psig": -0.0242,
-   "prem": -0.082,
-   "prem30": -0.017,
-   "prem_adj30": -0.0113,
-   "etf": 0.0,
-   "xlk": 0.0,
-   "etf28": -2672800000.0,
-   "xlk28": 994505107.0
-  },
   {
    "d": "2025-11-17",
    "btc": 92101.0,
@@ -5773,6 +5761,18 @@
    "xlk": -160129877.0,
    "etf28": null,
    "xlk28": 1380714125.0
+  },
+  {
+   "d": "2026-12-22",
+   "btc": 47976.0,
+   "psig": 0.0076,
+   "prem": -0.119,
+   "prem30": -0.107,
+   "prem_adj30": -0.0018,
+   "etf": null,
+   "xlk": 57670236.0,
+   "etf28": null,
+   "xlk28": 1218537848.0
   }
  ],
  "weekly": [
@@ -10770,14 +10770,14 @@
   },
   {
    "d": "2026-12-25",
-   "btc": 44996.0,
-   "psig": 0.0002,
-   "prem": -0.089,
-   "prem30": -0.109,
-   "prem_adj30": -0.0023,
-   "psig30": -0.0023,
+   "btc": 47976.0,
+   "psig": 0.002,
+   "prem": -0.097,
+   "prem30": -0.107,
+   "prem_adj30": -0.0018,
+   "psig30": -0.0018,
    "etf": null,
-   "xlk": -160129877.0,
+   "xlk": -102459641.0,
    "score": null
   }
  ],
@@ -11639,12 +11639,12 @@
   },
   {
    "d": "2026-12-31",
-   "btc": 44996.0,
-   "psig": -0.0007,
+   "btc": 47976.0,
+   "psig": -0.0003,
    "prem": -0.1,
-   "prem_adj": -0.0007,
+   "prem_adj": -0.0003,
    "etf": -1585300000.0,
-   "xlk": 664835256.0
+   "xlk": 722505491.0
   }
  ],
  "sources": {

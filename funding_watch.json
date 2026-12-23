@@ -7,12 +7,12 @@
   "move": 86.93,
   "move_as_of": "2026-12-21",
   "move_recent_high_5d": 92.6,
-  "sofr_pct": 4.18,
-  "sofr_as_of": "2026-12-18",
-  "ust_2y_pct": 4.81,
-  "ust_2y_as_of": "2026-12-18",
-  "ust2y_minus_sofr_bp": 63.0,
-  "sofr_minus_2y_bp": -63.0,
+  "sofr_pct": 4.17,
+  "sofr_as_of": "2026-12-21",
+  "ust_2y_pct": 4.86,
+  "ust_2y_as_of": "2026-12-21",
+  "ust2y_minus_sofr_bp": 69.0,
+  "sofr_minus_2y_bp": -69.0,
   "bills_share_pct": 23.41,
   "bills_share_corpus_pct": 22.2,
   "bills_target_pct": 30.0,
@@ -46,25 +46,25 @@
     {
       "id": "sofr",
       "title": "SOFR",
-      "value": 4.18,
+      "value": 4.17,
       "unit": "pct",
-      "as_of": "2026-12-18",
-      "detail": "4.18% effective",
+      "as_of": "2026-12-21",
+      "detail": "4.17% effective",
       "severity": "neutral"
     },
     {
       "id": "sofr_minus_2y",
       "title": "2y \u2212 SOFR",
-      "value": 63.0,
+      "value": 69.0,
       "unit": "bp",
-      "as_of": "2026-12-18",
-      "detail": "+63.0bp \u00b7 2y above SOFR (market expects higher rates / tighter) \u00b7 as of Dec 18",
+      "as_of": "2026-12-21",
+      "detail": "+69.0bp \u00b7 2y above SOFR (market expects higher rates / tighter) \u00b7 as of Dec 21",
       "severity": "elevated",
       "components": {
-        "sofr_pct": 4.18,
-        "ust_2y_pct": 4.81,
+        "sofr_pct": 4.17,
+        "ust_2y_pct": 4.86,
         "ust_2y_source": "FRED DGS2",
-        "ust_2y_as_of": "2026-12-18"
+        "ust_2y_as_of": "2026-12-21"
       }
     },
     {
@@ -126,7 +126,7 @@
       "reserves"
     ]
   },
-  "refreshed_at_utc": "2026-12-22T12:47:15.865237+00:00",
+  "refreshed_at_utc": "2026-12-23T12:48:01.259340+00:00",
   "notes": [
     "Refreshed by refresh_funding_watch.py \u2014 do not invent prints."
   ]
