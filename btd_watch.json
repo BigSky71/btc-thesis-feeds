@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "sth_mvrv": 0.84283,
-  "sth_sopr": 0.953,
-  "sth_cost_basis": 57076.36,
-  "spot_ref": 48105.66,
-  "as_of": "2026-12-24",
+  "sth_mvrv": 0.881044,
+  "sth_sopr": 0.993692,
+  "sth_cost_basis": 57081.4,
+  "spot_ref": 50291.21,
+  "as_of": "2026-12-25",
   "textbook_btd": true,
   "approaching": false,
   "approaching_thresholds": {
@@ -25,7 +25,7 @@
     "github_repo_relative": "data/btd_watch.json",
     "history_csv": "data/btd_watch_history.csv"
   },
-  "refreshed_at_utc": "2026-12-24T12:48:56.833582+00:00",
+  "refreshed_at_utc": "2026-12-25T12:52:50.017240+00:00",
   "bitview": {
     "ok": true,
     "api": "https://bitview.space",
@@ -37,16 +37,16 @@
       "spot_ref": "price/day1",
       "true_market_mean": "true_market_mean/day1"
     },
-    "sth_mvrv": 0.845211,
-    "sth_sopr": 0.995313,
-    "sth_cost_basis": 57074.99,
-    "spot_ref": 48240.43,
-    "true_market_mean": 68219.54,
+    "sth_mvrv": 0.878579,
+    "sth_sopr": 1.003497,
+    "sth_cost_basis": 57082.51,
+    "spot_ref": 50151.52,
+    "true_market_mean": 68215.15,
     "vs_check": {
-      "sth_mvrv_delta": 0.002381,
-      "sth_sopr_delta": 0.042313,
-      "sth_cost_basis_delta": -1.37,
-      "spot_ref_delta": 134.77
+      "sth_mvrv_delta": -0.002464,
+      "sth_sopr_delta": 0.009805,
+      "sth_cost_basis_delta": 1.11,
+      "spot_ref_delta": -139.69
     },
     "note": "Cross-check only. Banner textbook_btd/approaching use Check CDN. BRK STH cohort is <150d; Check often ~155d. SOPR window is 24h trailing."
   }

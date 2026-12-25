@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-18",
+  "as_of": "2026-12-24",
   "etf_net_flow_1w_usd": 619200000.0,
-  "etf_volume_1w_usd": 10287762708.48,
+  "etf_volume_1w_usd": 9711128537.05,
   "source": "charts-cdn.checkonchain.com",
   "chart_urls": {
     "flows_1w": "https://charts.checkonchain.com/btconchain/etfs/etf_flows_1_1w/etf_flows_1_1w_light.html",
@@ -16,7 +16,7 @@
   },
   "as_of_by_metric": {
     "etf_net_flow_1w_usd": "2026-12-13",
-    "etf_volume_1w_usd": "2026-12-18"
+    "etf_volume_1w_usd": "2026-12-24"
   },
   "partial_week_excluded": {
     "etf_net_flow_1w_usd": {
@@ -24,15 +24,11 @@
       "value": -815800000.0,
       "days_after_prior": 4
     },
-    "etf_volume_1w_usd": {
-      "date": "2026-12-23",
-      "value": 7187763712.16,
-      "days_after_prior": 5
-    }
+    "etf_volume_1w_usd": null
   },
   "paths": {
     "box_canonical": "/workspace/btc-thesis-dashboard/data/etf_watch.json",
     "github_repo_relative": "data/etf_watch.json"
   },
-  "refreshed_at_utc": "2026-12-24T12:48:58.504767+00:00"
+  "refreshed_at_utc": "2026-12-25T12:52:51.630422+00:00"
 }
