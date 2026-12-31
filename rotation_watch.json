@@ -1,6 +1,6 @@
 {
  "schema": "rotation_watch/v1",
- "refreshed_at_utc": "2026-12-31T12:53:10Z",
+ "refreshed_at_utc": "2026-12-31T13:30:12Z",
  "trigger": {
   "T_tech_outflow": "XLK creations/redemptions summed over 28 calendar days < 0",
   "E_btc_etf_inflow": "US spot BTC ETF net flows summed over 28 calendar days > 0",
@@ -27,13 +27,13 @@
   },
   "btc_etf": {
    "on": 0,
-   "as_of": "2026-12-16",
-   "last_day_usd": -281600000.0,
-   "last_day_date": "2026-12-16",
-   "sum_7d_usd": -1046100000.0,
-   "sum_28d_usd": -4958400000.0,
-   "month_to_date_usd": -1585300000.0,
-   "provisional_excluded": "2026-12-17",
+   "as_of": "2026-12-30",
+   "last_day_usd": 51000000.0,
+   "last_day_date": "2026-12-30",
+   "sum_7d_usd": 467800000.0,
+   "sum_28d_usd": -1348800000.0,
+   "month_to_date_usd": -1478200000.0,
+   "provisional_excluded": null,
    "state_since": "2026-10-29"
   },
   "tech_proxy": {
@@ -133,7 +133,7 @@
   },
   "fwd_3m_by_score": {
    "0": {
-    "weeks": 18,
+    "weeks": 20,
     "n": 9,
     "median": -20.1,
     "pct_up": 44.0
@@ -5613,9 +5613,9 @@
    "prem": -0.162,
    "prem30": -0.12,
    "prem_adj30": -0.0022,
-   "etf": null,
+   "etf": -92000000.0,
    "xlk": -74436872.0,
-   "etf28": null,
+   "etf28": -4418500000.0,
    "xlk28": 1532922985.0
   },
   {
@@ -5625,9 +5625,9 @@
    "prem": -0.098,
    "prem30": -0.119,
    "prem_adj30": -0.0026,
-   "etf": null,
+   "etf": 12600000.0,
    "xlk": 117731747.0,
-   "etf28": null,
+   "etf28": -3734400000.0,
    "xlk28": 2060379135.0
   },
   {
@@ -5637,9 +5637,9 @@
    "prem": -0.067,
    "prem30": -0.117,
    "prem_adj30": -0.0022,
-   "etf": null,
+   "etf": 0.0,
    "xlk": 0.0,
-   "etf28": null,
+   "etf28": -3734400000.0,
    "xlk28": 2060379135.0
   },
   {
@@ -5649,9 +5649,9 @@
    "prem": -0.086,
    "prem30": -0.112,
    "prem_adj30": -0.0025,
-   "etf": null,
+   "etf": 0.0,
    "xlk": 0.0,
-   "etf28": null,
+   "etf28": -3734400000.0,
    "xlk28": 2060379135.0
   },
   {
@@ -5661,9 +5661,9 @@
    "prem": -0.114,
    "prem30": -0.109,
    "prem_adj30": -0.0023,
-   "etf": null,
+   "etf": -216600000.0,
    "xlk": -160129877.0,
-   "etf28": null,
+   "etf28": -3381300000.0,
    "xlk28": 1380714125.0
   },
   {
@@ -5673,9 +5673,9 @@
    "prem": -0.119,
    "prem30": -0.107,
    "prem_adj30": -0.0018,
-   "etf": null,
+   "etf": -84500000.0,
    "xlk": 57670236.0,
-   "etf28": null,
+   "etf28": -3231300000.0,
    "xlk28": 1218537848.0
   },
   {
@@ -5685,9 +5685,9 @@
    "prem": -0.138,
    "prem30": -0.107,
    "prem_adj30": -0.0022,
-   "etf": null,
+   "etf": 19800000.0,
    "xlk": 684030962.0,
-   "etf28": null,
+   "etf28": -2758500000.0,
    "xlk28": 1598763291.0
   },
   {
@@ -5697,9 +5697,9 @@
    "prem": -0.064,
    "prem30": -0.104,
    "prem_adj30": -0.0019,
-   "etf": null,
+   "etf": 281700000.0,
    "xlk": 25124476.0,
-   "etf28": null,
+   "etf28": -2476800000.0,
    "xlk28": 1623887767.0
   },
   {
@@ -5709,9 +5709,9 @@
    "prem": -0.068,
    "prem30": -0.102,
    "prem_adj30": -0.002,
-   "etf": null,
+   "etf": 0.0,
    "xlk": 0.0,
-   "etf28": null,
+   "etf28": -2087800000.0,
    "xlk28": 1447863646.0
   },
   {
@@ -5721,9 +5721,9 @@
    "prem": -0.085,
    "prem30": -0.101,
    "prem_adj30": -0.0018,
-   "etf": null,
+   "etf": 0.0,
    "xlk": 0.0,
-   "etf28": null,
+   "etf28": -2087800000.0,
    "xlk28": 1447863646.0
   },
   {
@@ -5733,9 +5733,9 @@
    "prem": -0.067,
    "prem30": -0.099,
    "prem_adj30": -0.0013,
-   "etf": null,
+   "etf": 0.0,
    "xlk": 0.0,
-   "etf28": null,
+   "etf28": -2087800000.0,
    "xlk28": 1447863646.0
   },
   {
@@ -5745,9 +5745,9 @@
    "prem": -0.122,
    "prem30": -0.1,
    "prem_adj30": -0.0014,
-   "etf": null,
+   "etf": 147800000.0,
    "xlk": 50209046.0,
-   "etf28": null,
+   "etf28": -1516500000.0,
    "xlk28": 1481869975.0
   },
   {
@@ -5757,9 +5757,9 @@
    "prem": -0.095,
    "prem30": -0.099,
    "prem_adj30": -0.0007,
-   "etf": null,
+   "etf": -12700000.0,
    "xlk": -66521029.0,
-   "etf28": null,
+   "etf28": -1209600000.0,
    "xlk28": 1125655215.0
   },
   {
@@ -5769,9 +5769,9 @@
    "prem": -0.102,
    "prem30": -0.098,
    "prem_adj30": -0.0006,
-   "etf": null,
+   "etf": 51000000.0,
    "xlk": 24796115.0,
-   "etf28": null,
+   "etf28": -1348800000.0,
    "xlk28": 970047357.0
   }
  ],
@@ -10764,7 +10764,7 @@
    "prem30": -0.119,
    "prem_adj30": -0.0026,
    "psig30": -0.0026,
-   "etf": -815800000.0,
+   "etf": -895200000.0,
    "xlk": -244886450.0,
    "score": 0.0
   },
@@ -10776,9 +10776,9 @@
    "prem30": -0.102,
    "prem_adj30": -0.002,
    "psig30": -0.002,
-   "etf": null,
+   "etf": 400000.0,
    "xlk": 606695797.0,
-   "score": null
+   "score": 0.0
   },
   {
    "d": "2027-01-01",
@@ -10788,9 +10788,9 @@
    "prem30": -0.098,
    "prem_adj30": -0.0006,
    "psig30": -0.0006,
-   "etf": null,
+   "etf": 186100000.0,
    "xlk": 8484132.0,
-   "score": null
+   "score": 0.0
   }
  ],
  "monthly": [
@@ -11655,7 +11655,7 @@
    "psig": -0.0006,
    "prem": -0.098,
    "prem_adj": -0.0006,
-   "etf": -1585300000.0,
+   "etf": -1478200000.0,
    "xlk": 1440145061.0
   }
  ],
@@ -11664,7 +11664,8 @@
   "binance": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1d",
   "usdt": "https://api.exchange.coinbase.com/products/USDT-USD/candles (2021-04+)",
   "btc_etf": "https://charts.checkonchain.com/btconchain/etfs/etf_flows_1/etf_flows_1_light.html (Total Net Flow)",
-  "tech_proxy": "https://www.ssga.com/library-content/products/fund-data/etfs/us/navhist-us-en-xlk.xlsx (shares outstanding x NAV)"
+  "tech_proxy": "https://www.ssga.com/library-content/products/fund-data/etfs/us/navhist-us-en-xlk.xlsx (shares outstanding x NAV)",
+  "btc_etf_fallback": "https://farside.co.uk/btc/ (Farside total minus MSBT, matching CheckOnChain; 2026-12-17 through 2026-12-30)"
  },
  "gaps": [
   "Tech flows are a ONE-ETF proxy (XLK, ~$117B). Not EPFR/LSEG or ICI tech-fund totals; QQQ/SMH/SOXX/VGT histories were not free.",
