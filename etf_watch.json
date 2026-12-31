@@ -25,14 +25,14 @@
       "days_after_prior": 4
     },
     "etf_volume_1w_usd": {
-      "date": "2026-12-29",
-      "value": 2711626113.03,
-      "days_after_prior": 5
+      "date": "2026-12-30",
+      "value": 4297592192.17,
+      "days_after_prior": 6
     }
   },
   "paths": {
     "box_canonical": "/workspace/btc-thesis-dashboard/data/etf_watch.json",
     "github_repo_relative": "data/etf_watch.json"
   },
-  "refreshed_at_utc": "2026-12-30T12:50:01.729525+00:00"
+  "refreshed_at_utc": "2026-12-31T12:52:55.796532+00:00"
 }
